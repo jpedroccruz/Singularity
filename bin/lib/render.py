@@ -1,3 +1,4 @@
+
 #!/usr/bin/env python3
 
 import os
@@ -240,6 +241,22 @@ def render_fastfetch(colors: dict) -> None:
 
     print(f"Fastfetch: {output_file}")
 
+def render_yazi(colors: dict) -> None:
+    template_file = TEMPLATES_DIR / "theme.toml.tpl"
+    output_file = CURRENT_DIR / "theme.toml"
+
+    accent = colors.get("accent")
+
+    if not isinstance(accent, str) or not re.fullmatch(r"#[0-9a-fA-F]{6}", accent):
+        raise ValueError("Invalid or missing color 'accent' in colors.toml")
+
+    render_template(
+        template_file,
+        output_file,
+        {"accent": accent},
+    )
+
+    print(f"Yazi: {output_file}")
 
 def main() -> int:
     if len(sys.argv) != 2:
@@ -265,6 +282,7 @@ def main() -> int:
         render_hyprlock(colors)
         render_screensaver(colors)
         render_fastfetch(colors)
+        render_yazi(colors)
 
     except (OSError, ValueError, tomllib.TOMLDecodeError) as error:
         print(f"Erro ao renderizar tema: {error}", file=sys.stderr)

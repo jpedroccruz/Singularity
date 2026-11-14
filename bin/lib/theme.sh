@@ -1,4 +1,3 @@
-
 #!/usr/bin/env bash
 
 THEMES_DIR="$SINGULARITY_ROOT/themes"
@@ -37,6 +36,14 @@ theme_save_current() {
     mv -f -- "$temporary_file" "$STATE_FILE"
 }
 
+theme_reload_yazi() {
+    if ! command -v ya >/dev/null 2>&1; then
+        return 0
+    fi
+
+    ya emit-to 0 app:theme >/dev/null 2>&1 || true
+}
+
 theme_set() {
     if (($# != 1)); then
         echo "Usage: singularity theme set <name>" >&2
@@ -60,6 +67,8 @@ theme_set() {
         echo "Error: failed to render theme: $name" >&2
         return 1
     fi
+
+    theme_reload_yazi
 
     if ! gsettings set org.gnome.desktop.interface gtk-theme "Singularity-$name-Dark"; then
         echo "Error: failed to apply GTK theme." >&2
