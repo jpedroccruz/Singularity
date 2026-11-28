@@ -15,3 +15,4 @@ PS1='[\u@\h \W]\$ '
 # Evals
 eval "$(zoxide init bash)"
 eval "$(starship init bash)"
+source /usr/share/nvm/init-nvm.sh
