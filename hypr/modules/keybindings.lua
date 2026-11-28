@@ -19,6 +19,7 @@ end)
 -- programs
 hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
+hl.bind(mainMod .. " + SHIFT + E", hl.dsp.exec_cmd(fileManagerAlt))
 hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(launcher))
 hl.bind(mainMod .. " + period", hl.dsp.exec_cmd(emojimenu))
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd(clipboard))

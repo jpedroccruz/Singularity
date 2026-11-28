@@ -43,10 +43,12 @@ title_info = { fg = "{{ accent }}" }
 
 [icon]
 prepend_dirs = [
-    { name = "Downloads", text = "", fg = "{{ accent }}" },
     { name = "Desktop", text = "", fg = "{{ accent }}" },
     { name = "Documents", text = "", fg = "{{ accent }}" },
+    { name = "Downloads", text = "", fg = "{{ accent }}" },
+    { name = "Music", text = "", fg = "{{ accent }}" },
     { name = "Pictures", text = "", fg = "{{ accent }}" },
+    { name = "Public", text = "", fg = "{{ accent }}" },
     { name = "Videos", text = "", fg = "{{ accent }}" },
 ]
 

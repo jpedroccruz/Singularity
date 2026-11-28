@@ -4,7 +4,8 @@
 
 -- Set programs that you use
 terminal    = "kitty"
-fileManager = "nautilus"
+fileManager = "kitty yazi"
+fileManagerAlt = "nautilus --new-window"
 browser     = "zen-browser"
 system_info = "btop"
 powermenu   = "qs ipc call powermenu toggle"
