@@ -69,13 +69,14 @@ hl.window_rule({
 })
 
 hl.window_rule({
-  name = "screensaver",
-  match = { class = "^screensaver$" },
-  fullscreen = true,
+  name        = "screensaver",
+  match       = { class = "^screensaver$" },
+  fullscreen  = true,
   border_size = 0,
-  rounding = 0,
-  opacity = "1.0 override",
-  opaque = true,
+  float       = true,
+  rounding    = 0,
+  opacity     = "1.0 override",
+  opaque      = true,
 })
 
 hl.window_rule({
