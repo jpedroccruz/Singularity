@@ -8,6 +8,7 @@
 alias ls='lsd -hl'
 alias grep='grep --color=auto'
 alias ff='fastfetch'
+alias rm='rm -i'
 alias cd='z'
 
 PS1='[\u@\h \W]\$ '
