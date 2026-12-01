@@ -5,8 +5,8 @@
 hl.config({
     input = {
         kb_layout  = "br",
-        kb_variant = "thinkpad",
-        kb_model   = "",
+        kb_variant = "nodeadkeys",
+        kb_model   = "thinkpad",
         kb_options = "",
         kb_rules   = "",
 
