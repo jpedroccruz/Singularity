@@ -1,0 +1,54 @@
+[opener]
+edit = [
+  { run = 'kitty -e nvim %s1',       orphan = true, block = false, desc = "Neovim" },
+  { run = 'zed %s1',                 orphan = true, block = false, desc = "Zed" },
+]
+
+zed = [
+  { run = 'zed %s1',                 orphan = true, block = false, desc = "Open in Zed" },
+]
+
+image = [
+  { run = 'swayimg %s1',             orphan = true, block = false, desc = "Loupe" },
+]
+
+pdf = [
+  { run = 'zathura %s1',             orphan = true, block = false, desc = "Zathura" },
+]
+
+play = [
+    { run = 'mpv --force-window %s', orphan = true, desc = "mpv" },
+]
+
+onlyoffice = [
+    { run = 'onlyoffice-desktopeditors %s', orphan = true, desc = "ONLYOFFICE" },
+]
+
+[open]
+prepend_rules = [
+  { url = "*/", 	      use = "zed" },
+  { mime = "video/*",         use = "play" },
+  
+  { url = "*.doc", use = "onlyoffice" },
+  { url = "*.docx", use = "onlyoffice" },
+  { url = "*.docm", use = "onlyoffice" },
+  { url = "*.odt", use = "onlyoffice" },
+  { url = "*.rtf", use = "onlyoffice" },
+
+  { url = "*.xls", use = "onlyoffice" },
+  { url = "*.xlsx", use = "onlyoffice" },
+  { url = "*.xlsm", use = "onlyoffice" },
+  { url = "*.ods", use = "onlyoffice" },
+  { url = "*.csv", use = "onlyoffice" },
+
+  { url = "*.ppt", use = "onlyoffice" },
+  { url = "*.pptx", use = "onlyoffice" },
+  { url = "*.pptm", use = "onlyoffice" },
+  { url = "*.odp", use = "onlyoffice" },
+]
+
+rules = [
+  { mime = "image/*",         use = "image" },
+  { mime = "application/pdf", use = ["pdf", "onlyoffice"] },
+  { url = "*",                use = "edit" },
+]
