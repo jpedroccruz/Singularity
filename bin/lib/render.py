@@ -258,6 +258,42 @@ def render_yazi(colors: dict) -> None:
 
     print(f"Yazi: {output_file}")
 
+def render_mpv(colors: dict) -> None:
+    template_file = TEMPLATES_DIR / "modernz.conf.tpl"
+    output_file = CURRENT_DIR / "modernz.conf"
+
+    required_colors = [
+        "accent",
+        "foreground",
+        "lighter_background",
+    ]
+
+    missing_colors = [
+        key
+        for key in required_colors
+        if not isinstance(colors.get(key), str)
+        or not re.fullmatch(r"#[0-9a-fA-F]{6}", colors[key])
+    ]
+
+    if missing_colors:
+        raise ValueError(
+            "Cores ausentes ou inválidas para o mpv no colors.toml: "
+            + ", ".join(missing_colors)
+        )
+
+    if not template_file.is_file():
+        raise FileNotFoundError(
+            f"Template não encontrado: {template_file}"
+        )
+
+    render_template(
+        template_file,
+        output_file,
+        {key: colors[key] for key in required_colors},
+    )
+
+    print(f"mpv (ModernZ): {output_file}")
+
 def main() -> int:
     if len(sys.argv) != 2:
         print(
@@ -283,6 +319,7 @@ def main() -> int:
         render_screensaver(colors)
         render_fastfetch(colors)
         render_yazi(colors)
+        render_mpv(colors)
 
     except (OSError, ValueError, tomllib.TOMLDecodeError) as error:
         print(f"Erro ao renderizar tema: {error}", file=sys.stderr)

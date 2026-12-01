@@ -44,6 +44,21 @@ theme_reload_yazi() {
     ya emit-to 0 app:theme >/dev/null 2>&1 || true
 }
 
+theme_reload_mpv() {
+    local socket="/tmp/mpv-socket"
+
+    if [[ ! -S "$socket" ]]; then
+        return 0
+    fi
+
+    if ! command -v socat >/dev/null 2>&1; then
+        return 0
+    fi
+
+    printf '%s\n' '{"command":["script-reload","modernz"]}' |
+        socat - "UNIX-CONNECT:$socket" >/dev/null 2>&1 || true
+}
+
 theme_set() {
     if (($# != 1)); then
         echo "Usage: singularity theme set <name>" >&2
@@ -69,6 +84,8 @@ theme_set() {
     fi
 
     theme_reload_yazi
+
+    theme_reload_mpv
 
     if ! gsettings set org.gnome.desktop.interface gtk-theme "Singularity-$name-Dark"; then
         echo "Error: failed to apply GTK theme." >&2
